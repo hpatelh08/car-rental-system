@@ -1,0 +1,30 @@
+CAR RENTAL SYSTEM - HOURLY RATE UPDATE
+
+The system has been updated to support hourly rental rates instead of daily rates. Here's what has been changed:
+
+1. Database Changes:
+   - Added 'hourly_rate' column to the cars table
+   - Added 'pickup_time' and 'return_time' columns to the rentals table
+   - Updated sample data with hourly rates (calculated as daily_rate/8)
+
+2. Frontend Changes:
+   - Booking form now includes time selection for pickup and return
+   - All rate displays now show "per hour" instead of "per day"
+   - Confirmation and billing pages show total hours and hourly rates
+
+3. Backend Changes:
+   - Booking calculations now use hourly rates and time differences
+   - Billing system updated to show hourly information
+   - Admin car management updated to use hourly rates
+
+TO ACTIVATE THESE CHANGES:
+
+1. Run the database update script by visiting this URL in your browser:
+   http://localhost/car%20rental%20system/update_to_hourly_rates.php
+
+2. After running the script, you can:
+   - Add new cars with hourly rates in the admin panel
+   - Book cars with specific pickup/return times
+   - See hourly rate calculations in confirmations and bills
+
+The system maintains backward compatibility - if the hourly_rate column is not present, it will fall back to daily rate calculations.

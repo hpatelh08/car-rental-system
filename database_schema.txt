@@ -1,0 +1,42 @@
+Car Rental System Database Schema
+
+Table: cars
+- id (INT, PRIMARY KEY, AUTO_INCREMENT)
+- make (VARCHAR(50))
+- model (VARCHAR(50))
+- year (INT)
+- color (VARCHAR(30))
+- license_plate (VARCHAR(20), UNIQUE)
+- rental_rate_per_day (DECIMAL(10,2))
+- hourly_rate (DECIMAL(10,2), DEFAULT NULL)
+- availability (BOOLEAN, DEFAULT TRUE)
+- image_path (VARCHAR(255))
+
+Table: customers
+- id (INT, PRIMARY KEY, AUTO_INCREMENT)
+- first_name (VARCHAR(50))
+- last_name (VARCHAR(50))
+- email (VARCHAR(100), UNIQUE)
+- phone (VARCHAR(20))
+- address (TEXT)
+- driving_license_number (VARCHAR(50))
+- created_at (DATETIME, DEFAULT CURRENT_TIMESTAMP)
+
+Table: rentals
+- id (INT, PRIMARY KEY, AUTO_INCREMENT)
+- customer_id (INT, FOREIGN KEY REFERENCES customers(id))
+- car_id (INT, FOREIGN KEY REFERENCES cars(id))
+- pickup_date (DATE)
+- return_date (DATE)
+- pickup_time (TIME, DEFAULT NULL)
+- return_time (TIME, DEFAULT NULL)
+- total_cost (DECIMAL(10,2))
+- status (ENUM('booked', 'active', 'completed', 'cancelled'))
+- booking_date (DATETIME, DEFAULT CURRENT_TIMESTAMP)
+
+Table: admins
+- id (INT, PRIMARY KEY, AUTO_INCREMENT)
+- username (VARCHAR(50), UNIQUE)
+- password (VARCHAR(255))
+- email (VARCHAR(100))
+- created_at (DATETIME, DEFAULT CURRENT_TIMESTAMP)
